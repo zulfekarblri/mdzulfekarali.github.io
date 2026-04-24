@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Md Zulfekar Ali | Virologist & Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --ink: #1a1a18;
+    --accent: #2d6a4f;
+    --accent2: #74c69d;
+    --muted: #6b6b5e;
+    --card: #ffffff;
+    --border: #d9d5c9;
+    --tag-bg: #e8f5ee;
+    --tag-ink: #1b4332;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(245,242,235,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; color: var(--muted);
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    max-width: 1100px; margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    margin-top: 1.2rem;
+    font-size: 1rem; color: var(--muted); max-width: 440px;
+    opacity: 0; animation: fadeUp 0.6s 0.35s forwards;
+  }
+  .hero-cta {
+    margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.45s forwards;
+  }
+  .btn {
+    display: inline-block; padding: 0.65rem 1.5rem;
+    border-radius: 2px; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.04em; text-decoration: none;
+    text-transform: uppercase; transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1b4332; }
+  .btn-outline { border: 1.5px solid var(--accent); color: var(--accent); background: transparent; }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+
+  .hero-right {
+    opacity: 0; animation: fadeUp 0.6s 0.3s forwards;
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+  .hero-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+  .stat-row { display: flex; gap: 1.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
+  .info-row { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .info-row span:first-child { color: var(--accent); font-size: 1rem; flex-shrink: 0; }
+
+  /* SECTION */
+  section { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.2;
+    margin-bottom: 2.5rem;
+  }
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* RESEARCH INTERESTS */
+  .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .interest-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .interest-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .interest-icon { font-size: 1.6rem; margin-bottom: 0.7rem; }
+  .interest-card h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .interest-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.4rem; top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.3rem;
+  }
+  .timeline-role { font-size: 1rem; font-weight: 500; }
+  .timeline-org { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* PUBLICATIONS */
+  .pub-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .filter-btn {
+    padding: 0.35rem 0.9rem; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; cursor: pointer;
+    border: 1.5px solid var(--border); background: transparent; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); }
+  .pub-list { display: flex; flex-direction: column; gap: 1rem; }
+  .pub-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.3rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .pub-card:hover { border-color: var(--accent2); }
+  .pub-year {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.4rem;
+  }
+  .pub-title { font-size: 0.93rem; font-weight: 500; line-height: 1.4; margin-bottom: 0.4rem; }
+  .pub-journal { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+  .pub-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-ink);
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 0.2rem 0.55rem; border-radius: 2px; text-transform: uppercase;
+  }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-block {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+  }
+  .skill-block h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .skill-block h3 span { font-size: 1.1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* AWARDS */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .award-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0; padding: 1.2rem 1.4rem;
+  }
+  .award-year { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); margin-bottom: 0.3rem; }
+  .award-title { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+  .award-org { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-info p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.85rem; color: var(--ink); text-decoration: none;
+    padding: 0.8rem 1rem; background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-icon { font-size: 1rem; }
+  .memberships { font-size: 0.85rem; }
+  .memberships h3 { font-weight: 500; margin-bottom: 0.8rem; }
+  .memberships ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .memberships li { display: flex; align-items: flex-start; gap: 0.5rem; color: var(--muted); }
+  .memberships li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem; color: var(--muted);
+    font-family: 'DM Mono', monospace; letter-spacing: 0.04em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">MZA · Researcher</a>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-label">Senior Scientific Officer · BLRI Bangladesh</div>
+    <h1>Md Zulfekar <em>Ali</em></h1>
+    <p class="hero-sub">Virologist and infectious disease researcher specializing in avian influenza, zoonotic pathogens, and vaccine development at Bangladesh Livestock Research Institute.</p>
+    <div class="hero-cta">
+      <a href="#publications" class="btn btn-primary">View Publications</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">Research at a Glance</div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Publications</div></div>
+        <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Years Research</div></div>
+        <div class="stat"><div class="stat-num">Q1</div><div class="stat-label">Journal Tier</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-row"><span>📍</span><span>Savar, Dhaka 1341, Bangladesh</span></div>
+      <div class="info-row"><span>🏛</span><span>Bangladesh Livestock Research Institute</span></div>
+      <div class="info-row"><span>📧</span><span>zulfekar@blri.gov.bd</span></div>
+      <div class="info-row"><span>🔬</span><span>DVM · MS Microbiology · HSTU</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider"/>
+
+<!-- RESEARCH INTERESTS -->
+<section id="research">
+  <div class="section-label">Focus Areas</div>
+  <div class="section-title">Research Interests</div>
+  <div class="interests-grid">
+    <div class="interest-card">
+      <div class="interest-icon">🦠</div>
+      <h3>Avian Influenza</h3>
+      <p>Molecular characterization, surveillance, and phylogenetic analysis of H5N1, H9N2, and other influenza viruses in poultry.</p>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">💉</div>
+      <h3>Vaccine Development</h3>
+      <p>Design and evaluation of vaccines for viral diseases including LSDV and H9N2; in-silico multiepitope vaccine design and ABSL-3 challenge studies.</p>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">🧬</div>
+      <h3>Viral & Bacterial Genomics</h3>
+      <p>NGS-based genomic surveillance, de novo assembly, mutation detection, and AMR profiling of livestock pathogens.</p>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">🌍</div>
+      <h3>Zoonotic Epidemiology</h3>
+      <p>One Health approach to studying the epidemiology of zoonotic pathogens at the livestock-wildlife-human interface in Bangladesh.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Experience & Education</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem;">
+    <div>
+      <h3 style="font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:1.5rem;">Experience</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">2023 – Present</div>
+          <div class="timeline-role">Senior Scientific Officer</div>
+          <div class="timeline-org">National Reference Laboratory for Avian Influenza, BLRI, Dhaka</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2017 – 2022</div>
+          <div class="timeline-role">Scientific Officer</div>
+          <div class="timeline-org">National Reference Laboratory for Avian Influenza, BLRI, Dhaka</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2019</div>
+          <div class="timeline-role">Research Training — USDA</div>
+          <div class="timeline-org">Southeast Poultry Research Laboratory, Athens, Georgia, USA · Supervisor: David E. Swayne</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2022</div>
+          <div class="timeline-role">India Science & Research Fellow</div>
+          <div class="timeline-org">Assam Agricultural University, India · LSDV recombinant vaccine development</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:1.5rem;">Education</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">2013</div>
+          <div class="timeline-role">MS in Microbiology</div>
+          <div class="timeline-org">Hajee Mohammad Danesh Science and Technology University · CGPA 3.65/4.00</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2011</div>
+          <div class="timeline-role">Doctor of Veterinary Medicine (DVM)</div>
+          <div class="timeline-org">Hajee Mohammad Danesh Science and Technology University · CGPA 3.67/4.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">Scholarly Work</div>
+  <div class="section-title">Selected Publications</div>
+  <div class="pub-filters">
+    <button class="filter-btn active" onclick="filterPubs('all', this)">All</button>
+    <button class="filter-btn" onclick="filterPubs('avian-influenza', this)">Avian Influenza</button>
+    <button class="filter-btn" onclick="filterPubs('genomics', this)">Genomics</button>
+    <button class="filter-btn" onclick="filterPubs('vaccine', this)">Vaccines</button>
+    <button class="filter-btn" onclick="filterPubs('amr', this)">AMR</button>
+  </div>
+  <div class="pub-list" id="pubList">
+    <div class="pub-card" data-tags="avian-influenza genomics">
+      <div class="pub-year">2025</div>
+      <div class="pub-title">Continuing evolution of H5N1 highly pathogenic avian influenza viruses of clade 2.3.2.1a G2 genotype in domestic poultry of Bangladesh during 2018–2021</div>
+      <div class="pub-journal">Avian Pathology, 54(2):198–211 · IF: 2.5 · Q1</div>
+      <div class="pub-tags"><span class="tag">Avian Influenza</span><span class="tag">HPAIV</span><span class="tag">Genomics</span></div>
+    </div>
+    <div class="pub-card" data-tags="genomics amr">
+      <div class="pub-year">2025</div>
+      <div class="pub-title">Genome sequencing of an ESBL-producing E. coli BLRI_001 strain harboring bla TEM-176 and bla EC-15 variants from a live bird market in Dhaka</div>
+      <div class="pub-journal">Microbiology Resource Announcements, 14(10):e00839-25</div>
+      <div class="pub-tags"><span class="tag">Genomics</span><span class="tag">AMR</span><span class="tag">E. coli</span></div>
+    </div>
+    <div class="pub-card" data-tags="genomics">
+      <div class="pub-year">2024</div>
+      <div class="pub-title">Genomic epidemiology of early SARS-CoV-2 transmission dynamics in Bangladesh</div>
+      <div class="pub-journal">Virology Journal, 21(1):291 · IF: 4.1 · Q1</div>
+      <div class="pub-tags"><span class="tag">SARS-CoV-2</span><span class="tag">Genomics</span><span class="tag">Epidemiology</span></div>
+    </div>
+    <div class="pub-card" data-tags="amr">
+      <div class="pub-year">2024</div>
+      <div class="pub-title">Avian Pathogenic E. coli resistance to antibiotics, metal and biocide isolated in extensively antibiotic-used poultry farms in Bangladesh</div>
+      <div class="pub-journal">Microbial Drug Resistance · IF: 2.5 · Q1</div>
+      <div class="pub-tags"><span class="tag">AMR</span><span class="tag">Poultry</span></div>
+    </div>
+    <div class="pub-card" data-tags="avian-influenza vaccine">
+      <div class="pub-year">2021</div>
+      <div class="pub-title">Efficacy of Two Vaccines against Recent Emergent Antigenic Variants of Clade 2.3.2.1a Highly Pathogenic Avian Influenza Viruses in Bangladesh</div>
+      <div class="pub-journal">Vaccine, 39(21):2824–32 · IF: 5.5 · Q1</div>
+      <div class="pub-tags"><span class="tag">Avian Influenza</span><span class="tag">Vaccine</span><span class="tag">HPAIV</span></div>
+    </div>
+    <div class="pub-card" data-tags="avian-influenza genomics">
+      <div class="pub-year">2020</div>
+      <div class="pub-title">Genetic Evolution and Transmission Dynamics of Clade 2.3.2.1a Highly Pathogenic Avian Influenza A/H5N1 Viruses in Bangladesh</div>
+      <div class="pub-journal">Virus Evolution, 6(2): veaa046 · IF: 6.9 · Q1</div>
+      <div class="pub-tags"><span class="tag">Avian Influenza</span><span class="tag">Phylogenetics</span><span class="tag">H5N1</span></div>
+    </div>
+    <div class="pub-card" data-tags="genomics avian-influenza">
+      <div class="pub-year">2021</div>
+      <div class="pub-title">First Isolation and Molecular Characterization of Chicken Astrovirus and Avian Nephritis Virus in Chickens in Bangladesh</div>
+      <div class="pub-journal">Frontiers in Veterinary Science, 8:769489 · IF: 3.2 · Q1</div>
+      <div class="pub-tags"><span class="tag">Molecular Characterization</span><span class="tag">Bangladesh</span></div>
+    </div>
+    <div class="pub-card" data-tags="amr">
+      <div class="pub-year">2022</div>
+      <div class="pub-title">Antimicrobial Resistance Profile of Common Foodborne Pathogens Recovered from Livestock and Poultry in Bangladesh</div>
+      <div class="pub-journal">Antibiotics, 11(11):1551 · IF: 4.8 · Q1</div>
+      <div class="pub-tags"><span class="tag">AMR</span><span class="tag">Foodborne</span><span class="tag">Livestock</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <h3><span>🧬</span> Bioinformatics</h3>
+      <div class="skill-tags">
+        <span class="tag">NGS (Illumina)</span><span class="tag">De Novo Assembly</span><span class="tag">Phylogenetics</span>
+        <span class="tag">Linux</span><span class="tag">Galaxy</span><span class="tag">BV-BRC</span><span class="tag">Geneious</span>
+        <span class="tag">Mutation Detection</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3><span>🦠</span> Virology</h3>
+      <div class="skill-tags">
+        <span class="tag">Virus Isolation</span><span class="tag">TCID50</span><span class="tag">EID50</span>
+        <span class="tag">ELISA</span><span class="tag">Western Blot</span><span class="tag">SDS-PAGE</span>
+        <span class="tag">VNT</span><span class="tag">Cell Culture</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3><span>💉</span> Vaccine R&D</h3>
+      <div class="skill-tags">
+        <span class="tag">In-silico Design</span><span class="tag">Multiepitope Vaccines</span>
+        <span class="tag">ABSL-3 Challenge</span><span class="tag">Immune Simulation</span>
+        <span class="tag">H9N2 Vaccine</span><span class="tag">LSDV Vaccine</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3><span>🔬</span> Molecular Biology</h3>
+      <div class="skill-tags">
+        <span class="tag">PCR / RT-PCR</span><span class="tag">DNA Library Prep</span>
+        <span class="tag">Sequencing</span><span class="tag">Genomic Data Mgmt</span>
+        <span class="tag">AMR Profiling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Recognition</div>
+  <div class="section-title">Awards & Training</div>
+  <div class="awards-grid">
+    <div class="award-card">
+      <div class="award-year">2022</div>
+      <div class="award-title">India Science & Research Fellowship (ISRF) 2021–22</div>
+      <div class="award-org">Ministry of Science & Technology, India</div>
+    </div>
+    <div class="award-card">
+      <div class="award-year">2020</div>
+      <div class="award-title">Best Oral Presentation Award</div>
+      <div class="award-org">Annual Conference 2020, BLRI, Dhaka</div>
+    </div>
+    <div class="award-card">
+      <div class="award-year">2019</div>
+      <div class="award-title">Training on Avian Influenza Research</div>
+      <div class="award-org">USDA Southeast Poultry Research Laboratory, Athens, Georgia, USA</div>
+    </div>
+    <div class="award-card">
+      <div class="award-year">2019</div>
+      <div class="award-title">Intl. Hands-on Training: Genomic Data Science & Cloud Computing</div>
+      <div class="award-org">Chittagong Veterinary & Animal Sciences University, Bangladesh</div>
+    </div>
+    <div class="award-card">
+      <div class="award-year">2018</div>
+      <div class="award-title">Best Oral Presentation Award</div>
+      <div class="award-org">Annual Conference 2018, BLRI, Dhaka</div>
+    </div>
+    <div class="award-card">
+      <div class="award-year">2018</div>
+      <div class="award-title">Training on Research Methodology</div>
+      <div class="award-org">Bangladesh Agricultural University</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Connect</div>
+  <div class="section-title">Get in Touch</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>I am open to research collaborations, international partnerships, and discussions on avian influenza, zoonotic diseases, and vaccine development. Feel free to reach out.</p>
+      <div class="contact-links">
+        <a href="mailto:zulfekar@blri.gov.bd" class="contact-link"><span class="contact-link-icon">📧</span> zulfekar@blri.gov.bd</a>
+        <a href="mailto:zulfekarvet@gmail.com" class="contact-link"><span class="contact-link-icon">📧</span> zulfekarvet@gmail.com</a>
+        <a href="https://orcid.org" target="_blank" class="contact-link"><span class="contact-link-icon">🔗</span> ORCID Profile</a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link"><span class="contact-link-icon">💼</span> LinkedIn Profile</a>
+        <a href="tel:+8801711287146" class="contact-link"><span class="contact-link-icon">📱</span> +880 1711 287146</a>
+      </div>
+    </div>
+    <div class="memberships">
+      <h3>Professional Memberships</h3>
+      <ul>
+        <li>World Society for Virology</li>
+        <li>World's Poultry Science Association — Bangladesh Branch (ID: I-22569)</li>
+        <li>World Veterinary Poultry Association — Bangladesh Branch</li>
+        <li>Bangladesh Veterinary Council (Licensed Veterinarian)</li>
+        <li>One Health Bangladesh — Life Member</li>
+        <li>Bangladesh Biosafety and Biosecurity Society — Life Member</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Md Zulfekar Ali · Senior Scientific Officer · Bangladesh Livestock Research Institute
+</footer>
+
+<script>
+function filterPubs(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-card').forEach(card => {
+    if (tag === 'all' || card.dataset.tags.includes(tag)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
